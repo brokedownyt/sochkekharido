@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Creator Tag Links Vault — Soch Ke Kharido</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    :root {
+      --bg: #0b1222;
+      --card: #131f38;
+      --border: #22345a;
+      --text: #f4f7ff;
+      --muted: #9eb0d0;
+      --accent: #ffd60a;
+      --amz: #ff9900;
+      --amz-ink: #111827;
+      --fk: #2874f0;
+      --fk-ink: #ffffff;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b1222 0%, #0f1b33 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 580px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; }
+    .logo {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b1222;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-decoration: none;
+    }
+    h1 { margin: 4px 0 6px; font-size: 25px; letter-spacing: -0.02em; }
+    .handles { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+    .disc {
+      background: rgba(255, 214, 10, 0.1);
+      border: 1px solid rgba(255, 214, 10, 0.35);
+      color: #fde68a;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .search-box { margin: 16px 0 14px; }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .list { display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .badge {
+      background: var(--accent);
+      color: #0b1222;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .cat { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .title { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
+    .meta { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      flex: 1 1 140px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-amz { background: var(--amz); color: var(--amz-ink); }
+    .btn-fk { background: var(--fk); color: var(--fk-ink); }
+    .more-sellers {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .more-sellers summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      list-style: none;
+    }
+    .more-sellers summary::-webkit-details-marker { display: none; }
+    .more-sellers ul {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .more-sellers li a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(40, 116, 240, 0.12);
+      border: 1px solid rgba(40, 116, 240, 0.3);
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .empty { text-align: center; color: var(--muted); padding: 28px 0; display: none; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; line-height: 1.7; }
+    .vault-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .vault-link:hover { border-color: var(--accent); color: var(--accent); }
+    .filters { display: flex; gap: 8px; margin-bottom: 14px; justify-content: center; flex-wrap: wrap; }
+    .fbtn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fbtn.active { background: var(--accent); color: #0b1222; border-color: var(--accent); }
+    .vault-bar { margin: 8px 0 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .copy-all {
+      background: rgba(40, 116, 240, 0.18);
+      border: 1px solid var(--fk);
+      color: #dbeafe;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tlist { display: flex; flex-direction: column; gap: 8px; }
+    .trow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .tleft { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; cursor: pointer; }
+    .tchk { width: 16px; height: 16px; accent-color: var(--ok); flex-shrink: 0; }
+    .st-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .st-amz { background: var(--amz); color: var(--amz-ink); }
+    .st-fk { background: var(--fk); color: var(--fk-ink); }
+    .tlbl { font-size: 13px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
+    .tacts { display: flex; gap: 6px; flex-shrink: 0; }
+    .cbtn {
+      background: var(--accent);
+      color: #0b1222;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cbtn.ok, .copy-all.ok { background: var(--ok); color: #052e16; border-color: var(--ok); }
+    .obtn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="./index.html">← BACK TO BIO PAGE</a>
+      <h1>🏷️ Creator Tag Links Vault</h1>
+      <p class="handles">IG / FB / YT Shopping Product Tagging &middot; 1-Tap Copy + Tick Tracker</p>
+      <div class="disc">
+        <strong>Kaise use karein:</strong> Jab IG/FB Reels ya YouTube Shopping me tagging karni ho, yahan product number search karo, <strong>Copy</strong> dabao aur seedha paste karke tag karo. Checkbox tick karne se yaad rahega kaunsa seller tag ho gaya!
+      </div>
+    </header>
+
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Filter by product number (e.g. 008, 007) or name..." autocomplete="off" />
+    </div>
+
+    <div class="filters">
+      <button type="button" class="fbtn active" data-filter="all">All Stores</button>
+      <button type="button" class="fbtn" data-filter="flipkart">Flipkart Only (IG/FB)</button>
+      <button type="button" class="fbtn" data-filter="amazon">Amazon Only</button>
+    </div>
+
+    <main class="list" id="list">
+      <article class="card" data-search="008 amazon basics vacuum compression storage bags (5-pack + hand pump) home storage">
+        <div class="card-top">
+          <span class="badge">NO. 008</span>
+          <span class="cat">9 links ready</span>
+        </div>
+        <h2 class="title">Amazon Basics Vacuum Compression Storage Bags (5-Pack + Hand Pump)</h2>
+        <div class="vault-bar">
+          <button type="button" class="copy-all" data-batch="https://www.flipkart.com/tinums-vacuum-storage-bags-clothes-hand-pump-set-5-high-volume/p/itmf36449a3e121a?affid=tseriesking
+https://www.flipkart.com/aanzia-vacuum-compression-storage-bags-hand-pump-packing-travel/p/itmba5b472b23439?affid=tseriesking
+https://www.flipkart.com/sbts-vacuum-compression-storage-bags-hand-pump-jumbo-5-pack-travel/p/itm99054be9df3a1?affid=tseriesking
+https://www.flipkart.com/vamigo-plastic-vacuum-compression-storage-bags-hand-pump-jumbo-5-pack-5-travel/p/itm1ee102bd893fe?affid=tseriesking
+https://www.flipkart.com/wynyc-5-pack-vacuum-bags-travel-hand-pump-2-small-2-medium-1-large-storage-bags-miscellaneous/p/itmedfc917546e07?affid=tseriesking
+https://www.flipkart.com/szorviq-vacuum-storage-bags-pack-5-hand-pump-1-jumbo-2-large-medium-hanging/p/itme0626221ce046?affid=tseriesking
+https://www.flipkart.com/jabiru-5-pcs-vacuum-storage-bags-set-hand-pump-travel/p/itme7d1b27d3d5c3?affid=tseriesking
+https://www.flipkart.com/vacupro-5-pack-vacuum-storage-bags-hand-pump-80-space-saver-compression-under-bed/p/itm160219071d147?affid=tseriesking">Copy All 8 Flipkart Links</button>
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B07RTJV6G4?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B07RTJV6G4?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_2" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">TINUMS 5-Pack + Hand Pump (~₹344)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/tinums-vacuum-storage-bags-clothes-hand-pump-set-5-high-volume/p/itmf36449a3e121a?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/tinums-vacuum-storage-bags-clothes-hand-pump-set-5-high-volume/p/itmf36449a3e121a?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_3" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">AANZIA 5-Pack + Hand Pump (~₹332)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/aanzia-vacuum-compression-storage-bags-hand-pump-packing-travel/p/itmba5b472b23439?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/aanzia-vacuum-compression-storage-bags-hand-pump-packing-travel/p/itmba5b472b23439?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_4" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">SBTs 5-Pack + Hand Pump (~₹367)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/sbts-vacuum-compression-storage-bags-hand-pump-jumbo-5-pack-travel/p/itm99054be9df3a1?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/sbts-vacuum-compression-storage-bags-hand-pump-jumbo-5-pack-travel/p/itm99054be9df3a1?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_5" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Vamigo 5-Pack + Hand Pump (~₹378)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/vamigo-plastic-vacuum-compression-storage-bags-hand-pump-jumbo-5-pack-5-travel/p/itm1ee102bd893fe?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/vamigo-plastic-vacuum-compression-storage-bags-hand-pump-jumbo-5-pack-5-travel/p/itm1ee102bd893fe?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_6" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">wynyc 5-Pack (2S+2M+1L) + Hand Pump (~₹378)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/wynyc-5-pack-vacuum-bags-travel-hand-pump-2-small-2-medium-1-large-storage-bags-miscellaneous/p/itmedfc917546e07?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/wynyc-5-pack-vacuum-bags-travel-hand-pump-2-small-2-medium-1-large-storage-bags-miscellaneous/p/itmedfc917546e07?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_7" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Szorviq 5-Pack (1J+2L+2M) + Hand Pump (~₹395)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/szorviq-vacuum-storage-bags-pack-5-hand-pump-1-jumbo-2-large-medium-hanging/p/itme0626221ce046?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/szorviq-vacuum-storage-bags-pack-5-hand-pump-1-jumbo-2-large-medium-hanging/p/itme0626221ce046?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_8" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">JABIRU 5-Pack + Hand Pump (~₹410)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/jabiru-5-pcs-vacuum-storage-bags-set-hand-pump-travel/p/itme7d1b27d3d5c3?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/jabiru-5-pcs-vacuum-storage-bags-set-hand-pump-travel/p/itme7d1b27d3d5c3?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_008_9" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">VacuPro 5-Pack + Hand Pump (~₹558)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/vacupro-5-pack-vacuum-storage-bags-hand-pump-80-space-saver-compression-under-bed/p/itm160219071d147?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/vacupro-5-pack-vacuum-storage-bags-hand-pump-80-space-saver-compression-under-bed/p/itm160219071d147?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-search="007 18-in-1 stainless steel nail cutter &amp; manicure kit personal care">
+        <div class="card-top">
+          <span class="badge">NO. 007</span>
+          <span class="cat">9 links ready</span>
+        </div>
+        <h2 class="title">18-in-1 Stainless Steel Nail Cutter &amp; Manicure Kit</h2>
+        <div class="vault-bar">
+          <button type="button" class="copy-all" data-batch="https://www.flipkart.com/bjitech-18-1-professional-manicure-pedicure-kit/p/itm7fbd00b758826?pid=NCCHSRGVYFZP3ZAA&amp;affid=tseriesking
+https://www.flipkart.com/bjitech-18-1-luxury-manicure-pedicure-kit-stainless-steel-nail-clipper/p/itm8b9ee238cd517?affid=tseriesking
+https://www.flipkart.com/upvworld-18-1-stainless-steel-manicure-set-nail-cutter-multicolor/p/itmdd2ffbf7472ff?pid=NCCHZ4J3GX9HPQZV&amp;affid=tseriesking
+https://www.flipkart.com/zenvix-18-1-professional-manicure-nail-clipper/p/itmb855c7bca95d8?pid=NCCHRZPZPXCPQBU6&amp;affid=tseriesking
+https://www.flipkart.com/msnb-18-1-manicure-pedicure-set-nail-cutter-kit-portable-grooming-case/p/itm6f5385098ad95?affid=tseriesking
+https://www.flipkart.com/curvescape-18-1-stainless-steel-manicure-set-nail-cutter-kit-women-grooming/p/itm83e61a064b076?affid=tseriesking
+https://www.flipkart.com/givgop-18-1-nail-clipper-cutter/p/itm422ffa6673ee8?pid=NCCHPSEDJXNBJQXM&amp;affid=tseriesking
+https://www.flipkart.com/avalent-18-1-stainless-steel-manicure-pedicure-kit-household-facial-nail-clipper/p/itmadd5f512b397b?affid=tseriesking">Copy All 8 Flipkart Links</button>
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B0FCRXFQSK?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B0FCRXFQSK?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_2" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">BJITECH 18-in-1 Professional Kit (Primary)</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/bjitech-18-1-professional-manicure-pedicure-kit/p/itm7fbd00b758826?pid=NCCHSRGVYFZP3ZAA&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/bjitech-18-1-professional-manicure-pedicure-kit/p/itm7fbd00b758826?pid=NCCHSRGVYFZP3ZAA&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_3" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">BJITECH 18-in-1 Luxury Manicure Kit</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/bjitech-18-1-luxury-manicure-pedicure-kit-stainless-steel-nail-clipper/p/itm8b9ee238cd517?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/bjitech-18-1-luxury-manicure-pedicure-kit-stainless-steel-nail-clipper/p/itm8b9ee238cd517?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_4" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">UPVWORLD 18-in-1 Stainless Steel Kit</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/upvworld-18-1-stainless-steel-manicure-set-nail-cutter-multicolor/p/itmdd2ffbf7472ff?pid=NCCHZ4J3GX9HPQZV&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/upvworld-18-1-stainless-steel-manicure-set-nail-cutter-multicolor/p/itmdd2ffbf7472ff?pid=NCCHZ4J3GX9HPQZV&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_5" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Zenvix 18-in-1 Professional Manicure Kit</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/zenvix-18-1-professional-manicure-nail-clipper/p/itmb855c7bca95d8?pid=NCCHRZPZPXCPQBU6&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/zenvix-18-1-professional-manicure-nail-clipper/p/itmb855c7bca95d8?pid=NCCHRZPZPXCPQBU6&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_6" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">MSNB 18-in-1 Portable Grooming Case</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/msnb-18-1-manicure-pedicure-set-nail-cutter-kit-portable-grooming-case/p/itm6f5385098ad95?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/msnb-18-1-manicure-pedicure-set-nail-cutter-kit-portable-grooming-case/p/itm6f5385098ad95?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_7" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Curvescape 18-in-1 Stainless Steel Kit</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/curvescape-18-1-stainless-steel-manicure-set-nail-cutter-kit-women-grooming/p/itm83e61a064b076?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/curvescape-18-1-stainless-steel-manicure-set-nail-cutter-kit-women-grooming/p/itm83e61a064b076?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_8" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">GIVGOP 18-in-1 Nail Clipper Set</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/givgop-18-1-nail-clipper-cutter/p/itm422ffa6673ee8?pid=NCCHPSEDJXNBJQXM&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/givgop-18-1-nail-clipper-cutter/p/itm422ffa6673ee8?pid=NCCHPSEDJXNBJQXM&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_007_9" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">AVALENT 18-in-1 Manicure Pedicure Kit</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/avalent-18-1-stainless-steel-manicure-pedicure-kit-household-facial-nail-clipper/p/itmadd5f512b397b?affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/avalent-18-1-stainless-steel-manicure-pedicure-kit-household-facial-nail-clipper/p/itmadd5f512b397b?affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-search="006 bella vita luxury ceo man perfume 100ml perfume">
+        <div class="card-top">
+          <span class="badge">NO. 006</span>
+          <span class="cat">2 links ready</span>
+        </div>
+        <h2 class="title">Bella Vita Luxury CEO Man Perfume 100ml</h2>
+        <div class="vault-bar">
+          <button type="button" class="copy-all" data-batch="https://www.flipkart.com/bellavita-ceo-man-eau-de-parfum-long-lasting-notes-tonka-agarwood-ambergris-parfum-100-ml/p/itm0823774a9d4e2?pid=PERGF9PRHBWYPZUY&amp;affid=tseriesking">Copy All 1 Flipkart Links</button>
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_006_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B08H26SHRP?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B08H26SHRP?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_006_2" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Flipkart Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/bellavita-ceo-man-eau-de-parfum-long-lasting-notes-tonka-agarwood-ambergris-parfum-100-ml/p/itm0823774a9d4e2?pid=PERGF9PRHBWYPZUY&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/bellavita-ceo-man-eau-de-parfum-long-lasting-notes-tonka-agarwood-ambergris-parfum-100-ml/p/itm0823774a9d4e2?pid=PERGF9PRHBWYPZUY&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-search="005 wild stone edge perfume 100ml perfume">
+        <div class="card-top">
+          <span class="badge">NO. 005</span>
+          <span class="cat">2 links ready</span>
+        </div>
+        <h2 class="title">Wild Stone Edge Perfume 100ml</h2>
+        <div class="vault-bar">
+          <button type="button" class="copy-all" data-batch="https://www.flipkart.com/wild-stone-edge-perfume-eau-de-parfum-100-ml/p/itmfbuwj3jjhdrzh?pid=PERFC4VW6ABMKWAD&amp;affid=tseriesking">Copy All 1 Flipkart Links</button>
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_005_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B08TGSRW1S?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B08TGSRW1S?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_005_2" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Flipkart Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/wild-stone-edge-perfume-eau-de-parfum-100-ml/p/itmfbuwj3jjhdrzh?pid=PERFC4VW6ABMKWAD&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/wild-stone-edge-perfume-eau-de-parfum-100-ml/p/itmfbuwj3jjhdrzh?pid=PERFC4VW6ABMKWAD&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-search="004 spotzero by milton 8-in-1 electric spin scrubber cleaning">
+        <div class="card-top">
+          <span class="badge">NO. 004</span>
+          <span class="cat">2 links ready</span>
+        </div>
+        <h2 class="title">Spotzero by Milton 8-in-1 Electric Spin Scrubber</h2>
+        <div class="vault-bar">
+          <button type="button" class="copy-all" data-batch="https://www.flipkart.com/spotzero-milton-8-in-1-electric-spin-scrubber-cordless-cleaning-brush-adjustable-handle/p/itme107382311df7?pid=HCSHJ2H2NJHCCAZG&amp;affid=tseriesking">Copy All 1 Flipkart Links</button>
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_004_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B0GCFXLNPV?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B0GCFXLNPV?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_004_2" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Flipkart Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/spotzero-milton-8-in-1-electric-spin-scrubber-cordless-cleaning-brush-adjustable-handle/p/itme107382311df7?pid=HCSHJ2H2NJHCCAZG&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/spotzero-milton-8-in-1-electric-spin-scrubber-cordless-cleaning-brush-adjustable-handle/p/itme107382311df7?pid=HCSHJ2H2NJHCCAZG&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-search="003 agaro royal electric spin scrubber cleaning">
+        <div class="card-top">
+          <span class="badge">NO. 003</span>
+          <span class="cat">2 links ready</span>
+        </div>
+        <h2 class="title">AGARO Royal Electric Spin Scrubber</h2>
+        <div class="vault-bar">
+          <button type="button" class="copy-all" data-batch="https://www.flipkart.com/agaro-royal-electric-spin-scrubber-cleaning-brush-scrubber-home-400rpm-mins/p/itm9ed06a0a0a790?pid=HCSHFMZQCJRFWUKG&amp;affid=tseriesking">Copy All 1 Flipkart Links</button>
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_003_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B0FNDD3TCX?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B0FNDD3TCX?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_003_2" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Flipkart Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/agaro-royal-electric-spin-scrubber-cleaning-brush-scrubber-home-400rpm-mins/p/itm9ed06a0a0a790?pid=HCSHFMZQCJRFWUKG&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/agaro-royal-electric-spin-scrubber-cleaning-brush-scrubber-home-400rpm-mins/p/itm9ed06a0a0a790?pid=HCSHFMZQCJRFWUKG&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-search="002 getsetnova rechargeable milk frother kitchen">
+        <div class="card-top">
+          <span class="badge">NO. 002</span>
+          <span class="cat">2 links ready</span>
+        </div>
+        <h2 class="title">GetSetNova rechargeable milk frother</h2>
+        <div class="vault-bar">
+          <button type="button" class="copy-all" data-batch="https://www.flipkart.com/getsetnova-50-w-black-coffee-blender-frother-beater-electric-whisk-stand-mixer-hand-blender/p/itm97f92a418c28f?pid=HBLHJS9BTUAVVFWW&amp;affid=tseriesking">Copy All 1 Flipkart Links</button>
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_002_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B0F8HJJVW1?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B0F8HJJVW1?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+          <div class="trow" data-store="flipkart">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_002_2" />
+              <span class="st-pill st-fk">Flipkart</span>
+              <span class="tlbl">Flipkart Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.flipkart.com/getsetnova-50-w-black-coffee-blender-frother-beater-electric-whisk-stand-mixer-hand-blender/p/itm97f92a418c28f?pid=HBLHJS9BTUAVVFWW&amp;affid=tseriesking">Copy</button>
+              <a class="obtn" href="https://www.flipkart.com/getsetnova-50-w-black-coffee-blender-frother-beater-electric-whisk-stand-mixer-hand-blender/p/itm97f92a418c28f?pid=HBLHJS9BTUAVVFWW&amp;affid=tseriesking" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-search="001 nova lint remover lint remover">
+        <div class="card-top">
+          <span class="badge">NO. 001</span>
+          <span class="cat">1 links ready</span>
+        </div>
+        <h2 class="title">Nova Lint Remover</h2>
+        <div class="vault-bar">
+          
+        </div>
+        <div class="tlist">
+          <div class="trow" data-store="amazon">
+            <label class="tleft">
+              <input type="checkbox" class="tchk" data-key="chk_001_1" />
+              <span class="st-pill st-amz">Amazon</span>
+              <span class="tlbl">Amazon Primary Link</span>
+            </label>
+            <div class="tacts">
+              <button type="button" class="cbtn" data-url="https://www.amazon.in/dp/B0DFCY1PPB?tag=sochkekharido-21">Copy</button>
+              <a class="obtn" href="https://www.amazon.in/dp/B0DFCY1PPB?tag=sochkekharido-21" target="_blank" rel="noopener">↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <p class="empty" id="empty">Koi matching product nahi mila.</p>
+
+    <footer>
+      Updated 13 Dec 2026 &middot; 8 products &middot; 29 taggable links<br />
+      <a class="vault-link" href="./index.html">← Public Link-in-Bio Page</a>
+    </footer>
+  </div>
+  <script>
+    const q = document.getElementById('q');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const empty = document.getElementById('empty');
+    let curStore = 'all';
+
+    function applyFilter() {
+      const v = q.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(c => {
+        const matchText = !v || c.dataset.search.includes(v);
+        let rowsShown = 0;
+        c.querySelectorAll('.trow').forEach(r => {
+          const okStore = curStore === 'all' || r.dataset.store === curStore;
+          r.style.display = okStore ? '' : 'none';
+          if (okStore) rowsShown++;
+        });
+        const ok = matchText && rowsShown > 0;
+        c.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      empty.style.display = shown ? 'none' : 'block';
+    }
+
+    q.addEventListener('input', applyFilter);
+    document.querySelectorAll('.fbtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curStore = btn.dataset.filter;
+        applyFilter();
+      });
+    });
+
+    async function copyText(txt, btn, orig) {
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      btn.classList.add('ok');
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.classList.remove('ok'); btn.textContent = orig; }, 1400);
+    }
+
+    document.querySelectorAll('.cbtn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.url, btn, 'Copy'));
+    });
+    document.querySelectorAll('.copy-all').forEach(btn => {
+      const orig = btn.textContent;
+      btn.addEventListener('click', () => copyText(btn.dataset.batch, btn, orig));
+    });
+
+    // Persist tagged checkboxes in localStorage
+    document.querySelectorAll('.tchk').forEach(chk => {
+      const k = 'skk_tag_' + chk.dataset.key;
+      chk.checked = localStorage.getItem(k) === '1';
+      chk.addEventListener('change', () => localStorage.setItem(k, chk.checked ? '1' : '0'));
+    });
+  </script>
+</body>
+</html>
